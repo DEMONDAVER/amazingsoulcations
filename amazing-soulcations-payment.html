@@ -224,10 +224,10 @@ footer{background:var(--navy);color:white;text-align:center;padding:28px 18px;bo
         <div class="field">
           <label for="trip">Trip</label>
           <select id="trip">
-            <option value="discover">Discover Thailand 2027</option>
             <option value="divebali">Dive Bali 2027</option>
             <option value="namaste">Namaste Bali 2027</option>
-            <option value="thailand">Thailand Adventure 2027</option>
+            <option disabled>Thailand with Kevin Lee · January 2027 · Closed · $0.00</option>
+            <option disabled>Discover Thailand with David · February 2027 · Closed · $0.00</option>
             <option value="custom">Custom / Private Group Journey</option>
             <option value="other">Other Amazing Soulcations Trip</option>
           </select>
@@ -304,13 +304,6 @@ footer{background:var(--navy);color:white;text-align:center;padding:28px 18px;bo
 
 <script>
 const paymentData = {
-  discover: { label: "Discover Thailand 2027", recipient: "Amazing Soulcations", zelle: "954-651-0842", checkPayee: "David Rively", address: "261 SW 7th Street, Dania Beach, FL 33004", options: [
-    ["$2,000 Deposit", "$2,070.00", "https://square.link/u/vVFCzHYq", true],
-    ["Early Access Double, Paid in Full", "$5,485.50", "https://square.link/u/1tI7y3Kf"],
-    ["Early Access Single, Paid in Full", "$6,313.50", "https://square.link/u/DAH0MmzL"],
-    ["Standard Double, Paid in Full", "$6,003.00", "https://square.link/u/youXBA5P"],
-    ["Standard Single, Paid in Full", "$6,831.00", "https://square.link/u/KmZTaTQ0"]
-  ]},
   divebali: { label: "Dive Bali 2027", recipient: "Amazing Soulcations", zelle: "954-651-0842", checkPayee: "David Rively", address: "261 SW 7th Street, Dania Beach, FL 33004", options: [
     ["Early Registration Deposit", "$2,070.00", "https://square.link/u/86ul1k7z", true],
     ["Early Registration Double, Paid in Full", "$6,003.00", "https://square.link/u/HQHgEENu"],
@@ -324,15 +317,6 @@ const paymentData = {
     ["Early Registration Single, Paid in Full", "$5,692.50", "https://square.link/u/lZV5qpcb"],
     ["Standard Double, Paid in Full", "$5,899.50", "https://square.link/u/AnYVfEtW"],
     ["Standard Single, Paid in Full", "$6,727.50", "https://square.link/u/nESrqoxB"]
-  ]},
-  thailand: { label: "Thailand Adventure 2027", recipient: "Amazing Soulcations", zelle: "954-651-0842", checkPayee: "David Rively", address: "261 SW 7th Street, Dania Beach, FL 33004", options: [
-    ["$2,000 Deposit", "$2,070.00", "https://square.link/u/Bevw0nbm", true],
-    ["Priority Access Double, Paid in Full", "$6,468.75", "https://square.link/u/srpc0pMy"],
-    ["Priority Access Single, Paid in Full", "$7,245.00", "https://square.link/u/WYWnwhJd"],
-    ["Open Enrollment Double, Paid in Full", "$6,986.25", "https://square.link/u/xrKttjN1"],
-    ["Open Enrollment Single, Paid in Full", "$7,762.50", "https://square.link/u/9MCV1T7V"],
-    ["Late Enrollment Double, Paid in Full", "$7,503.75", "https://square.link/u/U6Ra5D0t"],
-    ["Late Enrollment Single, Paid in Full", "$8,280.00", "https://square.link/u/7J5eYhuk"]
   ]},
   custom: { label: "Custom / Private Group Journey", recipient: "Amazing Soulcations", zelle: "954-651-0842", checkPayee: "David Rively", address: "261 SW 7th Street, Dania Beach, FL 33004", options: [] },
   other: { label: "Other Amazing Soulcations Trip", recipient: "Amazing Soulcations", zelle: "954-651-0842", checkPayee: "David Rively", address: "261 SW 7th Street, Dania Beach, FL 33004", options: [] }
