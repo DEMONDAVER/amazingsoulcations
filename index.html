@@ -125,7 +125,8 @@
   .host-trip-list{ list-style:none; padding:0; margin:0; font-size:13px; color:var(--ink-soft); line-height:1.7; }
 
   /* TRIPS */
-  .trips{ padding:28px 0 84px; position:relative; background:linear-gradient(180deg,
+  .trips{ --trip-picture-grid-width:760px; --trip-picture-gap:18px; --trip-picture-mobile-width:340px;
+    padding:28px 0 84px; position:relative; background:linear-gradient(180deg,
       #FAF3E4 0%,
       #FBEFD9 8%,
       #F7E4CE 18%,
@@ -162,22 +163,28 @@
   .trip-photo{ height:300px; background:linear-gradient(160deg,#E3DAC4,#C9BCA0); display:flex; align-items:center; justify-content:center; font-family:'Prata', serif; color:var(--ink-soft); font-size:14px; overflow:hidden; }
   .trip-photo img{ width:100%; height:100%; object-fit:contain; }
   .thailand-trip-grid{ grid-template-columns:repeat(2,minmax(0,1fr));
-    align-items:center; max-width:760px; margin:0 auto; gap:18px; }
-  .thailand-trip-grid .trip-photo{ display:block; position:relative; height:auto; aspect-ratio:3/2; }
-  .thailand-trip-grid .trip-photo img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
+    align-items:center; max-width:var(--trip-picture-grid-width); margin:0 auto; gap:var(--trip-picture-gap); }
+  .panama-trip-grid{ grid-template-columns:minmax(0,1fr); margin:0 auto;
+    width:calc((min(100%, var(--trip-picture-grid-width)) - var(--trip-picture-gap)) / 2); }
+  :is(.thailand-trip-grid,.panama-trip-grid) .trip-photo{
+    display:block; position:relative; height:auto; aspect-ratio:3/2; }
+  :is(.thailand-trip-grid,.panama-trip-grid) .trip-photo img{
+    display:block; width:100%; height:100%; object-fit:cover; }
+  .thailand-trip-grid .trip-photo img{ object-position:center top; }
   .thailand-trip-grid .trip-card:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
   .thailand-trip-closed{ position:absolute; top:39%; left:50%; transform:translate(-50%,-50%);
     padding:.38em .9em .32em; border:1px solid #d4a548; border-radius:4px;
     background:#0d1b2a; color:#fff5d8; box-shadow:0 2px 10px rgba(0,0,0,.42);
     font:700 clamp(12px,2.6vw,17px)/1.1 'Jost',sans-serif; letter-spacing:.16em; text-transform:uppercase; }
   .discover-trip-closed{ top:73.2%; transform:translateX(-50%); }
-  @media (max-width:540px){ .thailand-trip-grid{ grid-template-columns:minmax(0,1fr); max-width:340px; gap:12px; } }
+  @media (max-width:540px){
+    .thailand-trip-grid{ grid-template-columns:minmax(0,1fr); max-width:var(--trip-picture-mobile-width); gap:12px; }
+    .panama-trip-grid{ width:100%; max-width:var(--trip-picture-mobile-width); }
+  }
 
-  .panama-card .trip-photo{ position:relative; background:#18303B; }
-  .panama-card .trip-photo img{ object-fit:cover; }
+  .panama-card .trip-photo{ background:#18303B; }
   .panama-card .trip-photo::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,13,18,0.10) 0%, rgba(7,13,18,0.26) 48%, rgba(7,13,18,0.74) 100%); z-index:1; }
   .panama-photo-copy{ position:absolute; left:18px; right:18px; bottom:18px; z-index:2; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.38); }
-  .panama-photo-kicker{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; font-weight:500; color:rgba(241,232,219,0.98); margin-bottom:8px; }
   .panama-photo-title{ font-family:'Prata', serif; font-size:30px; line-height:1.02; margin:0 0 8px; color:#fff; }
   .panama-photo-dates{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,0.95); }
   .panama-photo-badge{ display:inline-block; margin-top:10px; padding:8px 12px; border-radius:4px;
@@ -422,7 +429,7 @@
           <div class="host-trip-label mono">Hosted Trips</div>
           <ul class="host-trip-list">
             <li>Discover Thailand with David 2027 · Closed</li>
-            <li>Discover Panama 2027</li>
+            <li>Dive Panama 2027</li>
             <li>Dive Bali 2027</li>
           </ul>
           <a href="david-rively.html" class="host-website">Read David's Bio &rarr;</a>
@@ -505,7 +512,7 @@
         <option value="">Choose a trip…</option>
         <option value="kevin-thailand-2027.html">Thailand with Kevin Lee · January registration closed</option>
         <option value="discover-thailand.html">Discover Thailand with David · February registration closed</option>
-        <option value="discover-panama-2027.html">Discover Panama 2027 · Invitation Only</option>
+        <option value="discover-panama-2027.html">Dive Panama 2027 · Invitation Only</option>
         <option value="https://amazingsoulcations.com/dive-bali-2027-website.html">Dive Bali 2027: Aug 25 - Sep 5, 2027</option>
         <option value="bali-retreat-2027-website.html">Namaste Bali 2027: Aug 25 - Sep 5, 2027</option>
       </select>
@@ -534,22 +541,18 @@
 
 
     <div class="branch-block branch-divider" id="discover-panama">
-      <div class="branch-head center">
-        <div class="branch-sub" style="color:rgba(255,255,255,0.88); font-size:16px;">An Amazing<em style="font-style:italic;">Soul</em>cations dive + adventure escape</div>
-      </div>
-      <div class="trip-grid" style="grid-template-columns:1fr; max-width:520px; margin:0 auto;">
+      <div class="trip-grid panama-trip-grid">
         <div class="trip-card panama-card">
           <div class="trip-photo">
             <img src="https://assets.simpleviewinc.com/simpleview/image/upload/c_limit%2Cq_75%2Cw_1200/v1/crm/panama/IMG_9981_834C36D1-3FF6-48BA-A89397C93EB2EFB8_1248d303-3156-4a98-aa4be4f8713749d6.jpg" alt="Santa Catalina, Panama at sunset">
             <div class="panama-photo-copy">
-              <div class="panama-photo-kicker">Dive + Adventure Escape</div>
-              <div class="panama-photo-title">Discover Panama 2027</div>
-              <div class="panama-photo-dates">March 20 - 26, 2027</div>
+              <div class="panama-photo-title">Dive Panama</div>
+              <div class="panama-photo-dates">March 20&ndash;26, 2027 &middot; Diving Adventure</div>
               <div class="panama-photo-badge">Closed to the public, invitation only</div>
             </div>
           </div>
           <details class="panama-details">
-            <summary class="trip-name">Discover Panama 2027</summary>
+            <summary class="trip-name">Dive Panama</summary>
             <div class="trip-body">
               <div class="trip-dates">March 20 - 26, 2027 &middot; Santa Catalina, Coiba &amp; Panama City</div>
               <div class="trip-desc">Dive the wild Pacific waters of Coiba, ride the coast on horseback, then trade fins for Panama City, Casco Viejo and the Panama Canal. Six dives, thoughtful extras and a small-group Soulcation built for divers and adventurous travelers.</div>
@@ -616,7 +619,7 @@
         <div class="flight-field">
           <label for="dest-select">Which trip</label>
           <select id="dest-select">
-            <option value="Panama City Panama" data-depart="2027-03-20" data-return="2027-03-26" data-trip="Discover Panama 2027 (Mar 20 - Mar 26, 2027)">Discover Panama 2027</option>
+            <option value="Panama City Panama" data-depart="2027-03-20" data-return="2027-03-26" data-trip="Dive Panama 2027 (Mar 20 - Mar 26, 2027)">Dive Panama 2027</option>
             <option value="Denpasar Bali Indonesia" data-depart="2027-08-23" data-return="2027-09-05" data-trip="Dive Bali 2027 (Aug 25 - Sep 5, 2027)">Dive Bali 2027</option>
             <option value="Denpasar Bali Indonesia" data-depart="2027-08-23" data-return="2027-09-05" data-trip="Being U / Namaste Bali 2027 (Aug 25 - Sep 5, 2027)">Being U / Namaste Bali 2027</option>
           </select>
